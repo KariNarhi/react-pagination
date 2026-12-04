@@ -1,1 +1,226 @@
+/* Page layout and component styles. Uses the variables from styles/gta-vi-theme.css. */
 
+/* Padding instead of margin, so the spacing can't collapse through <body> and push it down */
+.posts-container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 3rem 1rem;
+}
+
+.posts-container .app-title {
+  font-size: clamp(2.25rem, 9vw, 3.5rem);
+  text-align: center;
+  scroll-margin-top: 1rem;
+}
+
+/* Glassy card. The gradient top bar is a background layer, not border-image,
+   because border-image disables border-radius. */
+.posts-panel {
+  padding: 1.5rem 1.25rem 0.75rem;
+  background:
+    linear-gradient(
+        90deg,
+        var(--magenta),
+        var(--coral-pink),
+        var(--orange),
+        var(--warm-yellow)
+      )
+      top / 100% 4px no-repeat,
+    rgba(59, 20, 107, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 1rem;
+  box-shadow: 0 20px 50px rgba(30, 5, 60, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.post-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: rgba(59, 20, 107, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-left: 4px solid var(--magenta);
+  border-radius: 0.75rem;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+@media (hover: hover) {
+  .post-item:hover {
+    transform: translateY(-2px);
+    border-color: var(--coral-pink);
+  }
+}
+
+.post-id {
+  min-width: 2.25rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  letter-spacing: 0.06em;
+  text-align: center;
+  background: linear-gradient(90deg, var(--coral-pink), var(--orange), var(--warm-yellow));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--warm-yellow);
+}
+
+.post-title {
+  flex: 1;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.posts-loading {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  letter-spacing: 0.1em;
+  text-align: center;
+  text-transform: uppercase;
+  animation: vc-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes vc-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .posts-loading {
+    animation: none;
+  }
+
+  .post-item {
+    transition: none;
+  }
+}
+
+/* Pagination: one row of equal-size round touch targets (44px, 40px on very small phones) */
+.vc-pagination {
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: 0.375rem;
+}
+
+.vc-pagination .page-item .page-link,
+.vc-pagination .page-item.page-ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1;
+  letter-spacing: 0;
+  border-radius: 50%;
+}
+
+.vc-pagination .page-item .page-link {
+  color: var(--warm-yellow);
+  background: rgba(59, 20, 107, 0.75);
+  border: 2px solid transparent;
+  box-shadow: none; /* cancels Bootstrap's focus ring on tap; keyboard focus is styled below */
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+/* The display font has tiny arrow and ellipsis glyphs, so use the body font for them */
+.vc-pagination .page-item .page-link[aria-label$="page"],
+.vc-pagination .page-item.page-ellipsis {
+  font-family: var(--font-body);
+  font-size: 1.5rem;
+  font-weight: 600;
+  padding-bottom: 0.15rem;
+}
+
+.vc-pagination .page-item.page-ellipsis {
+  font-size: 1.25rem;
+}
+
+/* Keyboard focus and mouse hover only, so taps on a phone leave no stuck ring */
+.vc-pagination .page-item .page-link:focus-visible {
+  color: var(--warm-yellow);
+  background: rgba(59, 20, 107, 0.95);
+  border-color: var(--warm-yellow);
+  box-shadow: 0 0 0 0.2rem rgba(255, 180, 88, 0.35);
+  outline: 0;
+}
+
+@media (hover: hover) {
+  .vc-pagination .page-item .page-link:hover {
+    color: var(--warm-yellow);
+    background: rgba(59, 20, 107, 0.95);
+    border-color: var(--warm-yellow);
+    transform: translateY(-2px);
+  }
+}
+
+.vc-pagination .page-item.active .page-link {
+  color: var(--deep-violet);
+  background: linear-gradient(90deg, var(--coral-pink), var(--orange), var(--warm-yellow)) border-box;
+  border-color: transparent;
+}
+
+.vc-pagination .page-item.page-ellipsis {
+  color: var(--warm-yellow);
+  pointer-events: none;
+}
+
+.vc-pagination .page-item.disabled .page-link {
+  color: var(--warm-yellow);
+  background: rgba(59, 20, 107, 0.75);
+  border-color: transparent;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+@media (max-width: 767.98px) {
+  /* iOS Safari ignores fixed backgrounds, which makes scrolling janky */
+  body.app-body {
+    background-attachment: scroll;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .posts-container {
+    padding: 1.5rem 0.75rem;
+  }
+
+  .posts-panel {
+    padding: 1.25rem 0.75rem 0.5rem;
+  }
+
+  .post-item {
+    gap: 0.5rem;
+    padding: 0.625rem 0.75rem;
+  }
+
+  .post-id {
+    min-width: 1.75rem;
+    font-size: 1.2rem;
+  }
+
+  .post-title {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 399.98px) {
+  .vc-pagination {
+    gap: 0.25rem;
+  }
+
+  .vc-pagination .page-item .page-link,
+  .vc-pagination .page-item.page-ellipsis {
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1.25rem;
+  }
+}
